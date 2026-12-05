@@ -1,48 +1,52 @@
-// "use client"
+"use client"
 
-// import { FeaturedProject } from "@/components/projects/FeaturedProject"
-// import { EditorialTitle } from "@/components/animations/EditorialTitle"
-// import { projects } from "@/data/projects"
+import Link from "next/link"
+import { useState } from "react"
+import { Github } from "lucide-react"
+import { ProjectVisual } from "@/components/projects/ProjectVisual"
+import { projectCase, projectFilters } from "@/data/project-cases"
+import { projects, type Project } from "@/data/projects"
+import { SectionHeading } from "./SectionHeading"
+import { Tags } from "./Tags"
 
-// export function Projects() {
-//   return (
-//     <section id="work" className="relative">
-//       <div className="mx-auto max-w-7xl px-5 pt-28 md:px-10 md:pt-40">
-//         <div className="mb-10 flex items-center gap-4 md:mb-16">
-//           <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent">
-//             03
-//           </span>
+export function Projects() {
+  const [filter, setFilter] = useState<(typeof projectFilters)[number]>("All")
+  const visible = projects.filter((project) => filter === "All" || projectCase(project).filters.includes(filter))
 
-//           <span className="h-px flex-1 bg-line" />
-
-//           <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-dim">
-//             Projects
-//           </span>
-//         </div>
-
-//         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-//           <EditorialTitle
-//             text="SOFTWARE BUILT FOR REAL-WORLD PROBLEMS."
-//             className="max-w-4xl text-[clamp(2.2rem,6.5vw,6.5rem)] text-fog"
-//           />
-
-//           <p className="max-w-sm text-sm leading-relaxed text-dim">
-//             A selection of web and mobile applications built with modern
-//             technologies, clean architecture, and a focus on performance,
-//             scalability, and user experience.
-//           </p>
-//         </div>
-//       </div>
-
-//       <div className="mt-16 md:mt-24">
-//         {projects.map((project, index) => (
-//           <FeaturedProject
-//             key={project.id}
-//             project={project}
-//             index={index}
-//           />
-//         ))}
-//       </div>
-//     </section>
-//   )
-// }
+  return (
+    <section id="work" className="section shell" aria-labelledby="projects-title">
+      <SectionHeading id="projects-title" label="Projects" title="Selected work">
+        A collection of web and mobile applications, from automation and platforms to tools for everyday needs.
+      </SectionHeading>
+      <div className="project-toolbar">
+        <div className="filter-bar" role="group" aria-label="Filter projects">
+          {projectFilters.map((option) => <button key={option} type="button" aria-pressed={option === filter} onClick={() => setFilter(option)}>{option}</button>)}
+        </div>
+        <span className="result-count" role="status">{visible.length} projects</span>
+      </div>
+      <div className="project-grid" key={filter}>
+        {visible.map((project: Project, index) => (
+          <article
+            key={project.id}
+            data-pointer
+            className={`panel project-card${filter === "All" && index < 2 ? " featured-card" : ""}`}
+            style={{ "--project-accent": project.accent } as React.CSSProperties}
+          >
+            <ProjectVisual project={project} />
+            <div className="project-body">
+              <p className="project-meta"><span>{project.category}</span>{project.year && <time>{project.year}</time>}</p>
+              <h3>{project.title}</h3>
+              <p className="project-description">{project.description}</p>
+              <Tags items={project.stack} />
+              <div className="project-actions">
+                <Link className="button" href={`/projects/${project.id}`} prefetch={false} aria-label={`View project: ${project.title}`}>View Project</Link>
+                <a className="icon-link" href={project.cta.href} target="_blank" rel="noreferrer" aria-label={`GitHub profile for ${project.title}`}><Github size={19} /></a>
+              </div>
+              {project.liveLinks && <div className="live-links" aria-label="Live project websites">{project.liveLinks.map(({ label, href }) => <a key={href} href={href} target="_blank" rel="noreferrer">{label}</a>)}</div>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}

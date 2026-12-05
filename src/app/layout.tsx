@@ -1,201 +1,48 @@
 import type { Metadata, Viewport } from "next"
+import localFont from "next/font/local"
 import Script from "next/script"
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google"
-
-import { SmoothScroll } from "@/components/animations/SmoothScroll"
-
+import { site } from "@/data/site"
+import { socialMetadata } from "@/lib/metadata"
 import "./globals.css"
+import "./city.css"
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-})
+const geist = localFont({ src: "./fonts/geist.woff2", variable: "--font-geist", weight: "100 900", display: "swap" })
+const mono = localFont({ src: "./fonts/jetbrains-mono.woff2", variable: "--font-jetbrains-mono", weight: "400", display: "swap", preload: false })
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-})
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-})
+const title = `${site.fullName} | Software & Mobile App Developer in Noida`
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    "https://priyanshportfolio-two.vercel.app"
-  ),
-
-  title: {
-    default: "Priyansh Chaurasiya — Software Developer & Mobile App Developer",
-    template: "%s — Priyansh Chaurasiya",
-  },
-
-  verification: {
-    google: "dV1vqtFd2138KhHO9pKwGkCuGQ1f6V2OJFupK2TnCkM",
-  },
-
-  description:
-    "Priyansh Chaurasiya is a Software Developer and Mobile App Developer building modern web applications, cross-platform mobile apps, scalable APIs, and high-performance digital products.",
-
-  keywords: [
-    "Priyansh Chaurasiya",
-    "Software Developer",
-    "Software Engineer",
-    "Mobile App Developer",
-    "Frontend Developer",
-    "React Developer",
-    "Next.js Developer",
-    "React Native Developer",
-    "Flutter Developer",
-    "TypeScript Developer",
-    "JavaScript Developer",
-    "Node.js Developer",
-    "Firebase Developer",
-    "REST API Developer",
-    "Web Developer",
-    "Mobile Developer",
-    "AI Developer",
-    "React",
-    "Next.js",
-    "React Native",
-    "Flutter",
-    "TypeScript",
-    "JavaScript",
-    "Node.js",
-    "Firebase",
-    "Three.js",
-    "GSAP",
-    "Portfolio",
-  ],
-
-  
-  authors: [{ name: "Priyansh Chaurasiya" }],
-  creator: "Priyansh Chaurasiya",
-
-  openGraph: {
-    type: "website",
-    url: "https://priyanshportfolio-two.vercel.app",
-    siteName: "Priyansh Chaurasiya — Software & Mobile Developer",
-    title: "Priyansh Chaurasiya — Software Developer & Mobile App Developer",
-    description:
-      "Software Developer and Mobile App Developer building modern web applications, cross-platform mobile apps, APIs, and scalable digital products.",
-    images: [
-      {
-        url: "/og-image.svg",
-        width: 1200,
-        height: 630,
-        alt: "Priyansh Chaurasiya — Software Developer & Mobile App Developer",
-      },
-    ],
-  },
-
-  twitter: {
-    card: "summary_large_image",
-    title: "Priyansh Chaurasiya — Software Developer & Mobile App Developer",
-    description:
-      "Software Developer and Mobile App Developer building modern web and mobile applications.",
-    images: ["/og-image.svg"],
-  },
-
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-    },
-  },
-  alternates: {
-    canonical: "/",
-  },
-
-  icons: {
-    icon: "/favicon.svg",
-  },
+  metadataBase: new URL(site.url),
+  title: { default: title, template: "%s — " + site.fullName },
+  description: site.description,
+  authors: [{ name: site.fullName }],
+  verification: { google: "dV1vqtFd2138KhHO9pKwGkCuGQ1f6V2OJFupK2TnCkM" },
+  ...socialMetadata(title, site.description, "/"),
+  robots: { index: true, follow: true, googleBot: { "max-image-preview": "large" } },
+  icons: { icon: "/favicon.svg" },
 }
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  themeColor: "#050506",
-}
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#faf9f6" }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
-    >
-      <body className="bg-void font-sans text-fog antialiased">
-        <SmoothScroll>{children}</SmoothScroll>
-
-<Script
-  id="person-schema"
-  type="application/ld+json"
-  dangerouslySetInnerHTML={{
-    __html: JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Person",
-      name: "Priyansh Chaurasiya",
-      url: "https://priyanshportfolio-two.vercel.app",
-      jobTitle: "Software Developer & Mobile App Developer",
-      description:
-        "Software Developer and Mobile App Developer building modern web applications, cross-platform mobile apps, APIs, and scalable digital products.",
-      image:
-        "https://priyanshportfolio-two.vercel.app/og-image.svg",
-      sameAs: [ 
-        "https://github.com/priyanshch1105",
-        "https://www.linkedin.com/in/priyanshchaurasiya1105",
-      ],
-      knowsAbout: [
-        "Software Development",
-        "Mobile App Development",
-        "Web Development",
-        "React",
-        "Next.js",
-        "React Native",
-        "Flutter",
-        "TypeScript",
-        "JavaScript",
-        "Node.js",
-        "Firebase",
-        "REST APIs",
-        "AI Development",
-      ],
-    }),
-  }}
-/>
-
-        {/* Google Analytics */}
-        <Script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-S9RS27GKSL"
-          strategy="afterInteractive"
-        />
-
+    <html lang="en" suppressHydrationWarning className={geist.variable + " " + mono.variable}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `try {
+          if (localStorage.getItem("portfolio-theme") === "dark") {
+            document.documentElement.dataset.theme = "dark";
+          }
+        } catch {}` }} />
+      </head>
+      <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
+        {children}
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-S9RS27GKSL" strategy="afterInteractive" />
         <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-
-            function gtag() {
-              dataLayer.push(arguments);
-            }
-
+          {`window.dataLayer = window.dataLayer || [];
+            function gtag() { window.dataLayer.push(arguments); }
             gtag('js', new Date());
-
-            gtag('config', 'G-S9RS27GKSL');
-          `}
+            gtag('config', 'G-S9RS27GKSL');`}
         </Script>
       </body>
     </html>

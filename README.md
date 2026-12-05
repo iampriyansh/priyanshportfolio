@@ -1,46 +1,22 @@
-# PRIYANSH — Software & Mobile Developer Portfolio
+# Priyansh Chaurasiya · Developer Portfolio
 
-An Awwwards-style, cinematic developer portfolio for **Priyansh — Software Developer & Mobile App Developer**.
+Portfolio and digital resume for a Software Developer and Mobile App Developer. Built with Next.js, React, TypeScript, Tailwind CSS, and Lucide. Three.js renders the interactive city, and GSAP animates the timeline, project cards, and page sections. Core content renders on the server. Reduced-motion and data-saving preferences keep the hero on its static illustration.
 
-Focused on building modern web applications, cross-platform mobile apps, scalable APIs, and interactive digital experiences with clean architecture, strong performance, and thoughtful UI/UX.
+## Run locally
 
-Dark, editorial, WebGL-driven. Built to feel like a product, not a template.
+```sh
+npm ci
+npm run dev
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-![Stack](https://img.shields.io/badge/Next.js%2015-React%2019-000000?logo=nextdotjs)
-![3D](https://img.shields.io/badge/Three.js-R3F-DelftBlue)
-![Motion](https://img.shields.io/badge/GSAP-ScrollTrigger-88CE02)
-
----
-
-## Highlights
-
-- **Cinematic loader** — `PRIYANSH — 00% → 100%` with clip-path curtain reveal
-
-- **Full-screen hero** with a custom GLSL particle field + distorted geometry that reacts to mouse and scroll
-
-- **Magnetic cursor** that expands on hover and becomes `VIEW` over projects
-
-- **Tech Universe** — an interactive 3D technology constellation with instanced nodes, links, and hover tooltips
-
-- **Featured projects** — full-viewport cinematic showcases with clip-path reveals, parallax, and scale animations
-
-- **Horizontal project gallery** — vertical scrolling drives horizontal movement using GSAP ScrollTrigger pinning
-
-- **Animated experience timeline** — timeline line draws progressively as the user scrolls
-
-- **Achievement counters** — large animated numbers focused on real development experience and impact
-
-- **Terminal section** — live typewriter animation of the `developer` object that morphs into `LET'S BUILD SOMETHING.`
-
-- **Contact section** with interactive Three.js background and magnetic buttons
-
-- **Lenis smooth scrolling** integrated with GSAP ScrollTrigger
-
-- **Responsive design** optimized for desktop, tablet, and mobile
-
-- **Accessibility** with `prefers-reduced-motion` support throughout the experience
-
----
+- The homepage presents experience, interactive skill and project filters, milestones, a terminal, and contact links.
+- Each project has a static case study at `/projects/<slug>`.
+- `/resume` renders a printable A4 resume from the same portfolio data.
+- Profile, skills, internships, projects, and milestones live in `src/data`.
+- Geist, JetBrains Mono, and technology logos are served locally. Their license notices are alongside the assets.
 
 ## About
 
@@ -119,81 +95,3 @@ Experience with integrating AI capabilities into applications, including:
 - Document-based question answering
 
 ---
-
-## Tech Stack
-
-| Layer | Tools |
-| --- | --- |
-| Framework | Next.js 15, React 19 |
-| Language | TypeScript, JavaScript |
-| Web | React, Next.js, Tailwind CSS |
-| Mobile | React Native, Flutter |
-| Backend | Node.js, REST APIs |
-| Database | Firebase, Realtime Database |
-| Authentication | Firebase Authentication |
-| Notifications | Firebase Cloud Messaging |
-| 3D | Three.js, React Three Fiber, Drei |
-| Motion | GSAP, ScrollTrigger, Framer Motion, Lenis |
-| Icons | Lucide React |
-| Version Control | Git, GitHub |
-| AI/ML | RAG, AI APIs, Automation |
-
----
-
-## Project Structure
-
-```text
-src/
-├── app/
-│   ├── layout.tsx
-│   ├── page.tsx
-│   ├── sitemap.ts
-│   ├── robots.ts
-│   └── globals.css
-│
-├── components/
-│   ├── animations/
-│   │   ├── Cursor.tsx
-│   │   ├── Preloader.tsx
-│   │   ├── Magnetic.tsx
-│   │   ├── EditorialTitle.tsx
-│   │   └── ScrollProgress.tsx
-│   │
-│   ├── projects/
-│   │   ├── FeaturedProject.tsx
-│   │   └── ProjectVisual.tsx
-│   │
-│   ├── sections/
-│   │   ├── Nav.tsx
-│   │   ├── Hero.tsx
-│   │   ├── About.tsx
-│   │   ├── Tech.tsx
-│   │   ├── Projects.tsx
-│   │   ├── Gallery.tsx
-│   │   ├── Experience.tsx
-│   │   ├── Achievements.tsx
-│   │   └── Contact.tsx
-│   │
-│   └── three/
-│       ├── HeroScene.tsx
-│       ├── TechConstellation.tsx
-│       └── ContactScene.tsx
-│
-├── data/
-│   ├── projects.ts
-│   ├── experience.ts
-│   ├── achievements.ts
-│   ├── technologies.ts
-│   └── site.ts
-│
-├── hooks/
-│   ├── useLenis.ts
-│   ├── useIsMobile.ts
-│   └── useReducedMotion.ts
-│
-├── lib/
-│   └── cn.ts
-│
-└── utils/
-    ├── animations.ts
-    └── random.ts

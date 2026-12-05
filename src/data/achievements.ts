@@ -10,13 +10,13 @@ export const achievements: Achievement[] = [
     value: 12,
     suffix: "+",
     title: "Hackathons",
-    detail: "Shipped under pressure, constantly.",
+    detail: "Participant in Brewing Codes 4.0, a 24-hour national hackathon.",
   },
   {
     value: 2,
     suffix: "",
     title: "National Semifinalist",
-    detail: "Selected among the country's best builders.",
+    detail: "Semifinalist at the PW IOI Hackathon and the Build for Bharat National Hackathon.",
   },
   {
     value: 1,
@@ -37,3 +37,5 @@ export const achievements: Achievement[] = [
     detail: "From idea to shipped, alone and with teams.",
   },
 ]
+
+export const intellectualProperty = "Published intellectual property (patent / trademark)."

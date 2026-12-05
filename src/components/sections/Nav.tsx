@@ -1,193 +1,103 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import Link from "next/link"
+import { useEffect, useRef, useState } from "react"
+import { FileText, Menu, Moon, Sun, X } from "lucide-react"
+import { navigation } from "@/data/site"
+import { resume } from "@/data/resume"
 
-import { AnimatePresence, motion } from "framer-motion"
-
-import { site } from "@/data/site"
-import { cn } from "@/lib/utils"
-
-const SECTION_IDS = ["work", "about", "experience", "contact"]
-
-export function Nav() {
-  const [scrolled, setScrolled] = useState(false)
-  const [active, setActive] = useState<string | null>(null)
-  const [open, setOpen] = useState(false)
-  const [hidden, setHidden] = useState(false)
+export function Nav({ home = true }: { home?: boolean }) {
+  const [active, setActive] = useState<string>("top")
+  const menu = useRef<HTMLDetailsElement>(null)
+  const progress = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
-    let lastY = window.scrollY
+    const sections = home ? navigation.map(({ id }) => document.getElementById(id)).reverse() : []
+    let frame = 0
 
-    const onScroll = () => {
-      const y = window.scrollY
-      setScrolled(y > 40)
-      setHidden(y > lastY && y > 200)
-      lastY = y
+    function update() {
+      frame = 0
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight
+      const position = window.scrollY
+      progress.current?.style.setProperty("--progress", String(maxScroll > 0 ? position / maxScroll : 0))
+      const line = Math.max(112, window.innerHeight * 0.23)
+      const current = sections.find((section) => section && section.getBoundingClientRect().top <= line)
+      if (home) setActive(position > 0 && position >= maxScroll - 2 ? "contact" : current?.id ?? "top")
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id)
-        })
-      },
-      { rootMargin: "-40% 0px -50% 0px" }
-    )
+    function schedule() {
+      if (!frame) frame = window.requestAnimationFrame(update)
+    }
 
-    SECTION_IDS.forEach((id) => {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
-    })
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape" && menu.current?.open) {
+        menu.current.open = false
+        menu.current.querySelector("summary")?.focus()
+      }
+    }
 
-    window.addEventListener("scroll", onScroll, { passive: true })
+    function onResize() {
+      if (window.innerWidth >= 960 && menu.current) menu.current.open = false
+      schedule()
+    }
+
+    schedule()
+    document.addEventListener("keydown", closeOnEscape)
+    window.addEventListener("scroll", schedule, { passive: true })
+    window.addEventListener("resize", onResize)
+    const resizeObserver = new ResizeObserver(schedule)
+    resizeObserver.observe(document.body)
     return () => {
-      window.removeEventListener("scroll", onScroll)
-      observer.disconnect()
+      window.cancelAnimationFrame(frame)
+      document.removeEventListener("keydown", closeOnEscape)
+      window.removeEventListener("scroll", schedule)
+      window.removeEventListener("resize", onResize)
+      resizeObserver.disconnect()
     }
-  }, [])
+  }, [home])
 
-  useEffect(() => {
-    if (open) {
-      document.documentElement.style.overflow = "hidden"
-    } else {
-      document.documentElement.style.overflow = ""
+  function toggleTheme() {
+    const root = document.documentElement
+    const theme = root.dataset.theme === "dark" ? "light" : "dark"
+    root.dataset.theme = theme
+    try {
+      localStorage.setItem("portfolio-theme", theme)
+    } catch {
+      // The theme still applies when persistent storage is unavailable.
     }
-    return () => {
-      document.documentElement.style.overflow = ""
-    }
-  }, [open])
+  }
+
+  function links() {
+    return navigation.map(({ label, id }) => (
+      <Link key={id} href={(home ? "" : "/") + "#" + id} aria-current={home && active === id ? "location" : undefined}>
+        {label}
+      </Link>
+    ))
+  }
 
   return (
-    <>
-      <header
-        className={cn(
-          "fixed inset-x-0 top-0 z-[70] flex items-center justify-between px-5 transition-all duration-500 md:px-10",
-          hidden ? "-translate-y-full" : "translate-y-0"
-        )}
-      >
-        <div
-          className={cn(
-            "flex w-full items-center justify-between rounded-2xl px-5 py-3 transition-all duration-500 md:px-6",
-            scrolled && "glass"
-          )}
-          style={{ marginTop: scrolled ? 14 : 22 }}
-        >
-          <a
-            href="#top"
-            data-cursor="hover"
-            className="font-display text-lg font-semibold tracking-tight text-fog"
-          >
-            PRIY<span className="text-accent">ANSH</span>
-          </a>
-
-          <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
-            {site.nav.map((item) => {
-              const isActive = active === item.href.replace("#", "")
-              return (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  data-cursor="hover"
-                  className={cn(
-                    "group relative font-mono text-[11px] uppercase tracking-[0.25em] transition-colors duration-300",
-                    isActive ? "text-fog" : "text-mute hover:text-fog"
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "absolute -left-4 top-1/2 h-1 w-1 -translate-y-1/2 rounded-full bg-accent transition-all duration-300",
-                      isActive ? "opacity-100 scale-100" : "opacity-0 scale-0"
-                    )}
-                  />
-                  {item.label}
-                </a>
-              )
-            })}
+    <header className="nav-frame">
+      <div className="nav-bar">
+        <Link href={home ? "#top" : "/"} className="wordmark" aria-label="Priyansh Chaurasiya, home">
+          <span className="mark" aria-hidden="true">PC<span>.</span></span>
+          <span className="wordmark-name" aria-hidden="true">PRIYANSH<span>.</span></span>
+        </Link>
+        <nav className="nav-links desktop-nav" aria-label="Primary navigation">{links()}</nav>
+        <a className="button nav-resume" href={resume.driveUrl} target="_blank" rel="noreferrer"><FileText size={16} /> Resume</a>
+        <button className="button theme-switch" type="button" onClick={toggleTheme}>
+          <span className="when-light"><Moon size={17} /><span className="sr-only">Switch to dark mode</span></span>
+          <span className="when-dark"><Sun size={17} /><span className="sr-only">Switch to light mode</span></span>
+        </button>
+        <details ref={menu} className="mobile-menu">
+          <summary aria-label="Toggle navigation"><Menu className="menu-open" /><X className="menu-close" /></summary>
+          <nav className="nav-links mobile-links" aria-label="Mobile navigation" onClick={(event) => {
+            if (event.target instanceof Element && event.target.closest("a") && menu.current) menu.current.open = false
+          }}>
+            {links()}
           </nav>
-
-          <div className="hidden items-center gap-4 md:flex">
-            <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-dim">
-              Available for work
-            </span>
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-aqua opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-aqua" />
-            </span>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            data-cursor="hover"
-            className="relative flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
-          >
-            <span
-              className={cn(
-                "block h-px w-6 bg-fog transition-transform duration-300",
-                open && "translate-y-[3.5px] rotate-45"
-              )}
-            />
-            <span
-              className={cn(
-                "block h-px w-6 bg-fog transition-transform duration-300",
-                open && "-translate-y-[3.5px] -rotate-45"
-              )}
-            />
-          </button>
-        </div>
-      </header>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            key="menu"
-            initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
-            animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
-            exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-[65] flex flex-col bg-void md:hidden"
-          >
-            <div className="absolute inset-0 grid-bg opacity-50" />
-            <div className="absolute inset-0 noise" />
-            <nav
-              className="relative z-10 flex flex-1 flex-col justify-center gap-2 px-8"
-              aria-label="Mobile"
-            >
-              {site.nav.map((item, i) => (
-                <motion.a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  initial={{ y: 60, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.15 + i * 0.07, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex items-baseline gap-4 border-b border-line py-4"
-                >
-                  <span className="font-mono text-xs text-accent">0{i + 1}</span>
-                  <span className="font-display text-5xl font-semibold tracking-tight text-fog">
-                    {item.label}
-                  </span>
-                </motion.a>
-              ))}
-            </nav>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="relative z-10 flex justify-between px-8 pb-10"
-            >
-              <a href={`mailto:${site.email}`} className="font-mono text-xs text-mute">
-                {site.email}
-              </a>
-              <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-dim">
-                © 2026
-              </span>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+        </details>
+        <span className="scroll-progress" aria-hidden="true" ref={progress} />
+      </div>
+    </header>
   )
 }

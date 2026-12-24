@@ -24,7 +24,7 @@ export const site = {
   socials: {
     github: {
       label: "GitHub",
-      href: "https://github.com/priyanshch1105",
+      href: "https://github.com/iampriyansh",
       handle: "@priyanshch1105",
     },
     linkedin: {

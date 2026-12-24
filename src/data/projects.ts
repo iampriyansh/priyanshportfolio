@@ -40,7 +40,7 @@ export const projects = [
     stack: ["React.js", "FastAPI", "Python", "MCP", "REST APIs", "AI Automation"],
     cta: {
       label: "VIEW CASE STUDY",
-      href: "https://github.com/priyanshch1105",
+      href: "https://github.com/iampriyansh",
     },
     accent: "#7b6bff",
     visual: "neural",
@@ -65,7 +65,7 @@ export const projects = [
     ],
     cta: {
       label: "VIEW CASE STUDY",
-      href: "https://github.com/priyanshch1105",
+      href: "https://github.com/iampriyansh",
     },
     accent: "#ff5f8f",
     visual: "radar",
@@ -83,7 +83,7 @@ export const projects = [
     stack: ["Flutter", "FastAPI", "REST APIs", "Firebase"],
     cta: {
       label: "VIEW CASE STUDY",
-      href: "https://github.com/priyanshch1105",
+      href: "https://github.com/iampriyansh",
     },
     accent: "#5fe8e0",
     visual: "shield",
@@ -101,7 +101,7 @@ export const projects = [
     stack: ["React Native", "Node.js", "REST APIs", "Firebase"],
     cta: {
       label: "VIEW CASE STUDY",
-      href: "https://github.com/priyanshch1105",
+      href: "https://github.com/iampriyansh",
     },
     accent: "#4d7cff",
     visual: "network",
@@ -119,7 +119,7 @@ export const projects = [
     stack: ["Next.js", "Node.js", "Three.js", "REST APIs"],
     cta: {
       label: "VIEW CASE STUDY",
-      href: "https://github.com/priyanshch1105",
+      href: "https://github.com/iampriyansh",
     },
     accent: "#4d7cff",
     visual: "orbit",
@@ -137,7 +137,7 @@ export const projects = [
     stack: ["Flutter", "Node.js", "Express.js", "MongoDB", "REST APIs"],
     cta: {
       label: "VIEW CASE STUDY",
-      href: "https://github.com/priyanshch1105",
+      href: "https://github.com/iampriyansh",
     },
     accent: "#a3e635",
     visual: "graph",
@@ -155,7 +155,7 @@ export const projects = [
     stack: ["Flutter", "React", "Node.js", "Firebase", "REST APIs"],
     cta: {
       label: "VIEW CASE STUDY",
-      href: "https://github.com/priyanshch1105",
+      href: "https://github.com/iampriyansh",
     },
     accent: "#a3e635",
     visual: "pulse",
@@ -173,7 +173,7 @@ export const projects = [
     stack: ["React Native", "Zustand", "REST APIs", "Firebase", "App Store", "Google Play"],
     cta: {
       label: "VIEW CASE STUDY",
-      href: "https://github.com/priyanshch1105",
+      href: "https://github.com/iampriyansh",
     },
     accent: "#ff5f8f",
     visual: "radar",
@@ -191,7 +191,7 @@ export const projects = [
     stack: ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
     cta: {
       label: "VIEW CASE STUDY",
-      href: "https://github.com/priyanshch1105",
+      href: "https://github.com/iampriyansh",
     },
     liveLinks: [
       { label: "petiole.in", href: "https://petiole.in/" },
@@ -213,7 +213,7 @@ export const projects = [
     stack: ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
     cta: {
       label: "VIEW CASE STUDY",
-      href: "https://github.com/priyanshch1105",
+      href: "https://github.com/iampriyansh",
     },
     accent: "#4d7cff",
     visual: "layers",
@@ -229,7 +229,7 @@ export const projects = [
     stack: [".NET", "HTML", "CSS", "ASP.NET", "Web API"],
     cta: {
       label: "GitHub profile",
-      href: "https://github.com/priyanshch1105",
+      href: "https://github.com/iampriyansh",
     },
     accent: "#38bdf8",
     visual: "grid",

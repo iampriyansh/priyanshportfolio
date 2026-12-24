@@ -12,7 +12,7 @@ Website: https://priyanshportfolio-two.vercel.app
 
 Email: priyanshchourasiya000@gmail.com
 
-GitHub: https://github.com/priyanshch1105
+GitHub: https://github.com/iampriyansh
 
 LinkedIn: https://www.linkedin.com/in/priyanshchaurasiya1105
 
@@ -93,6 +93,6 @@ For software development, mobile application development, frontend development, 
 
 Email: priyanshchourasiya000@gmail.com
 
-GitHub: https://github.com/priyanshch1105
+GitHub: https://github.com/iampriyansh
 
 LinkedIn: https://www.linkedin.com/in/priyanshchaurasiya1105

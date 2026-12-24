@@ -1,7 +1,7 @@
 export const site = {
   name: "PRIYANSH",
   fullName: "Priyansh Chaurasiya",
-  url: "https://priyanshportfolio-two.vercel.app",
+  url: "https://priyanshchaurasiya-portfolio.vercel.app",
   roles: ["Software Developer", "Frontend Developer", "Mobile App Developer"],
   primaryRole: "Software Developer & Mobile App Developer",
   tagline: "I build scalable web and mobile applications with clean interfaces and reliable backend systems.",

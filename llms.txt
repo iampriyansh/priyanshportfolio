@@ -8,7 +8,7 @@ Name: Priyansh Chaurasiya
 
 Role: Software Developer & Mobile App Developer
 
-Website: https://priyanshportfolio-two.vercel.app
+Website: https://priyanshchaurasiya-portfolio.vercel.app
 
 Email: priyanshchourasiya000@gmail.com
 
@@ -85,7 +85,7 @@ The portfolio is built using:
 - Lucide React
 - CSS 3D transforms
 
-The website uses CSS 3D visuals, responsive layouts, and motion that respects the visitor’s preferences. The printable digital resume is available at https://priyanshportfolio-two.vercel.app/resume.
+The website uses CSS 3D visuals, responsive layouts, and motion that respects the visitor’s preferences. The printable digital resume is available at https://priyanshchaurasiya-portfolio.vercel.app/resume.
 
 ## Contact
 

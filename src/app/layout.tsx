@@ -37,13 +37,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>
         {children}
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-S9RS27GKSL" strategy="afterInteractive" />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];
-            function gtag() { window.dataLayer.push(arguments); }
-            gtag('js', new Date());
-            gtag('config', 'G-S9RS27GKSL');`}
-        </Script>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MGRPMFT3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
       </body>
     </html>
   )
